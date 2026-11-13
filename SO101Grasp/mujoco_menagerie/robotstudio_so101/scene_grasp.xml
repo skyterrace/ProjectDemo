@@ -1,0 +1,34 @@
+
+<mujoco model="grasp_scene">
+  <include file="so101.xml"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <global azimuth="160" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge"
+             rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 3.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+    <camera name="obs" pos="0.55 -0.75 0.55" xyaxes="0.75 0.66 0 -0.32 0.36 0.88"/>
+
+    <!-- 待抓取物块：2cm 立方体、20g（与 LeRobot 仿真惯例一致） -->
+    <body name="target_box" pos="0.2000 0.0800 0.0100">
+      <freejoint/>
+      <geom name="box" type="box" size="0.01 0.01 0.01" mass="0.02"
+            rgba="0.9 0.2 0.2 1" friction="1.5 0.005 0.0005" solref="0.01 1"/>
+    </body>
+
+    <!-- 放置区（半透明绿盘，仅视觉，不参与碰撞） -->
+    <body name="drop_zone" pos="0.1200 -0.1600 0.0100">
+      <geom type="cylinder" size="0.05 0.002" rgba="0.2 0.8 0.3 0.4" contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+</mujoco>
